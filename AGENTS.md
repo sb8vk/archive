@@ -1,6 +1,6 @@
 # SB Archives site updates
 
-This repository contains the static personal site at https://saahithi.fyi. The source is `index.html`, with styles, scripts, content, and images embedded in the file. The GitHub repository is `sb8vk/archive` and the Vercel project is `sb-archives` in the `demo` team.
+This repository contains the static personal site at https://saahithi.fyi. The page layout, styles, and interactive scripts are in `index.html`. Section content is in `content/`, and the poster image is in `assets/`. The GitHub repository is `sb8vk/archive` and the Vercel project is `sb-archives` in the `demo` team.
 
 When the owner requests a site update:
 
