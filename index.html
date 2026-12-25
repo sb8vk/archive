@@ -514,6 +514,51 @@ header.top nav a{min-height:44px}
   #car .project-controls .next{padding:0 3px;gap:3px}
   #car #project-count{letter-spacing:0}
 }
+
+#car{display:block;margin:clamp(20px,4vh,42px) auto 0}
+#car .work-intro{text-align:center;display:block}
+#gallery{margin:clamp(22px,4vh,44px) auto 0;text-align:center}
+#covers{width:min(62%,78vh,710px);aspect-ratio:2;margin:auto;position:relative;touch-action:pan-y pinch-zoom;isolation:isolate}
+#gallery button,#dismiss{background:none;border:0;padding:0;color:#171717;cursor:pointer}
+#covers button{position:absolute;inset:0;width:100%;height:100%;border-radius:clamp(12px,2vw,26px);overflow:hidden;box-shadow:0 4px 20px #23160610;transition:transform .36s ease,opacity .28s,filter .28s;user-select:none}
+#covers img{display:block;width:100%;height:100%;object-fit:cover}
+#covers [data-depth="0"]:after{content:"Open project ↗";position:absolute;bottom:12px;right:12px;background:#fffffff5;padding:8px 12px;border-radius:24px;font:500 13px var(--sans);opacity:0;transition:opacity .18s}
+#covers [data-depth="0"]:is(:hover,:focus-visible):after{opacity:1}
+#covers [data-depth="1"]{filter:grayscale(.65) contrast(.76) brightness(1.14)}
+#covers [data-depth="2"]{filter:grayscale(.9) contrast(.42) brightness(1.37)}
+#covers [data-depth="3"]{opacity:0;pointer-events:none;transition:none}
+#covers button:hover:not([data-depth="3"]){opacity:1;filter:none}
+#gallery #caption{display:block;margin:22px auto 0;width:100%}
+#cover-title{display:block;font:600 clamp(23px,2.2vw,30px)/1.25 var(--serif);letter-spacing:-.02em}
+#cover-title:after{content:" ↗";font:16px var(--sans);vertical-align:middle}
+#caption:hover #cover-title{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+#cover-summary{display:block;font:400 16px/1.5 var(--sans);color:#454545;margin-top:6px;text-wrap:balance}
+#pager,#dots{display:flex;align-items:center;justify-content:center}
+#pager{margin:12px auto 24px;gap:6px}
+#pager button,#dismiss{width:44px;height:44px;font:22px/1 var(--sans);border-radius:50%}
+#dots button{width:26px;display:grid;place-items:center}
+#dots button:before{content:"";width:8px;height:8px;border-radius:50%;background:#ccc}
+#dots button:hover:before{background:#777}
+#dots button[aria-current]:before{background:var(--spot);box-shadow:0 0 0 1px #222;transform:scale(1.15)}
+#pager>button:hover,#dismiss:hover{background:#eee}
+#details-card{margin:auto;width:min(92vw,940px);max-width:none;max-height:92dvh;padding:0;border:none;border-radius:20px;background:white;color:#151515}
+#details-card::backdrop{background:#16151340;backdrop-filter:blur(9px)}
+#dismiss{position:absolute;right:8px;top:6px;z-index:2}
+.detail-layout{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:5%;padding:54px 5% 30px;text-align:left}
+#car .detail-layout .work-copy,#car .detail-layout .shop{grid-area:auto;align-self:center;width:100%;margin:0}
+#car .detail-layout .work-copy{min-height:390px}
+#details-card .shop:has(#label-play:not([hidden])):after{content:"Click the label to play the video";position:absolute;top:101%;left:0;width:100%;text-align:center;color:#555;font:13px var(--sans);pointer-events:none}
+@media(max-width:740px){
+ #covers{width:77%}
+ #covers [data-depth="2"]{visibility:hidden}
+ #cover-title{font-size:clamp(19px,5.5vw,23px)}
+ #cover-summary{min-height:3em;font-size:15px}
+ #gallery #caption{margin-top:18px}
+ .detail-layout{grid-template-columns:100%;gap:20px;padding:38px 20px 42px}
+ #car .detail-layout .shop{width:min(68%,210px)}
+ #car .detail-layout .work-copy{min-height:0}
+}
+@media(prefers-reduced-motion:reduce){#covers button{transition:none}}
 </style>
 </head>
 <body>
@@ -531,12 +576,17 @@ header.top nav a{min-height:44px}
     <h2 class="work-heading" id="work-heading" tabindex="-1">My token shelf</h2>
     <p>a collection of prototypes and experiments</p>
   </div>
-  <details id="track-panel" open>
-    <summary>Tracklist</summary>
-    <ol id="track-list"></ol>
-  </details>
+
+  <div id="gallery" role="region" aria-label="Projects" aria-roledescription="carousel">
+    <div id="covers"></div>
+    <button id="caption" aria-haspopup="dialog"><span id="cover-title"></span><span id="cover-summary"></span></button>
+    <div id="pager"><button id="back-cover" aria-label="Previous project">←</button><div id="dots"></div><button id="next-cover" aria-label="Next project">→</button></div>
+  </div>
   <script type="application/json" id="records">[{"slug": "switchboard", "color": "#ef633d", "url": "https://switchboard-perscholas.vercel.app/"}, {"slug": "ai-at-work-101", "color": "#66b7b0", "url": "https://ai-at-work-101.vercel.app/"}, {"slug": "focus-group", "color": "#f5bd35", "url": null}, {"slug": "rake", "color": "#8fb68b", "url": null}, {"slug": "pencil-sharpener", "color": "#b397d1", "url": null}, {"slug": "rabbit-hole-hopper", "color": "#e489a0", "url": null}]</script>
 <p class="work-sr" id="work-status" role="status"></p>
+<dialog id="details-card" aria-labelledby="work-title">
+<button id="dismiss" aria-label="Close project" autofocus>×</button>
+<div class="detail-layout">
   <div class="work-story" id="work-selection" aria-labelledby="work-title">
     <div class="work-copy">
       <p class="work-label" id="work-category"></p>
@@ -597,6 +647,7 @@ header.top nav a{min-height:44px}
 </g></g></g></g></g></svg>
 <button id="label-play" hidden type="button" aria-label="Play Switchboard video" aria-haspopup="dialog" aria-controls="film">
 <svg aria-hidden="true" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#111"/><path d="M16 11L30 20L16 29Z" fill="white"/></svg></button></div>
+</div></dialog>
 </section>
   </div>
 
@@ -1124,7 +1175,8 @@ header.top nav a{min-height:44px}
     if (next === selected) return;
     const announce = selected !== -1;
     selected = next;
-    switchRecord(next,announce && !motion.matches && !byId('v-home').hidden);
+    showCover(next);
+    switchRecord(next,announce && card.open && !motion.matches && !byId('v-home').hidden);
   }
   const film=byId('film'), video=byId('capstone'), watch=byId('watch-video');
   const centerPlay=byId('label-play'), disc=byId('spinning-disc');
@@ -1229,34 +1281,82 @@ header.top nav a{min-height:44px}
   function mountDemo() {
     const match = location.hash.match(/^#\/prototype\/([^/]+)$/);
     const index = match ? records.findIndex(record => record.slug === match[1]) : -1;
-    if (index >= 0) { select(index); switchRecord(index,false); }
+    if (index >= 0) { select(index); switchRecord(index,false); openProject(); }
   }
-  const panel=byId('track-panel'), guide=byId('guide-dialog');
-  const compact=matchMedia('(max-width:740px)');
-  function layoutTracks(){panel.open=!compact.matches}
-  layoutTracks();
-  compact.addEventListener('change',layoutTracks);
+  const guide=byId('guide-dialog');
   byId('guide-open').onclick=()=>guide.showModal();
   byId('guide-close').onclick=()=>guide.close();
   guide.onclick=e=>{if(e.target===guide)guide.close()};
   window.addEventListener('hashchange',()=>guide.close());
-  const tracks=projects.map((project,i)=>{
-    const li=document.createElement('li');
-    const button=document.createElement('button');
-    const number=document.createElement('span');
-    number.textContent=String(i+1).padStart(2,'0');
-    button.style.setProperty('--label',records[i].color);
-    const title=document.createElement('strong');
-    const category=document.createElement('small');
-    category.textContent=project.category;
-    title.append(project.title,category);
-    button.append(number,title);
-    button.setAttribute('aria-controls','work-selection');
-    button.onclick=()=>{select(i);if(compact.matches){panel.open=false;panel.querySelector('summary').focus({preventScroll:true})}};
-    li.append(button);
-    byId('track-list').append(li);
-    return button;
+
+  const card=byId('details-card'),covers=byId('covers');
+  const illustrations=[
+    'A woman juggles two receivers amid tangled phones and a blank call log.',
+    'A graduate with a diploma puzzles over a tiny robot at work.',
+    'Polite guests applaud a collapsing cake.',
+    'A man offers a pigeon its own tiny umbrella.',
+    'A writer has a mountain of pencil shavings and a blank page.',
+    'A woman with a newspaper full of sticky notes meets a pigeon reading its own paper.'
+  ];
+  const dots=projects.map((p,i)=>{
+    const dot=document.createElement('button');
+    dot.setAttribute('aria-label','Show '+p.title);
+    dot.onclick=()=>select(i);
+    byId('dots').append(dot);
+    return dot;
   });
+  function openProject(){
+    if(!card.open){card.showModal();card.scrollTop=0;sizeTracks()}
+  }
+  const tracks=projects.map((p,i)=>{
+    const b=document.createElement('button'),img=new Image();
+    img.src='assets/'+records[i].slug+'.jpg';
+    img.alt=illustrations[i];img.draggable=false;
+    if(!i)img.fetchPriority='high';
+    b.append(img);covers.append(b);
+    b.onclick=()=>i===selected?openProject():select(i);
+    return b;
+  });
+  function showCover(index){
+    tracks.forEach((b,i)=>{
+      const d=(i-index+count+3)%count-3,depth=Math.abs(d);
+      b.dataset.depth=depth;
+      b.style.zIndex=4-depth;
+      b.style.transform='translateX('+Math.sign(d)*[0,25,39,0][depth]+'%) scale('+[1,.81,.65,.55][depth]+')';
+      b.tabIndex=depth?-1:0;
+      b.setAttribute('aria-label',(depth?'Show ':'Open ')+projects[i].title+'. '+illustrations[i]);
+      b.inert=depth===3;
+      dots[i].toggleAttribute('aria-current',i===index);
+      if(i===index)dots[i].setAttribute('aria-current','true');
+    });
+    byId('gallery').style.setProperty('--spot',records[index].color);
+    byId('cover-title').textContent=projects[index].title;
+    byId('cover-summary').textContent=projects[index].overview;
+  }
+  byId('caption').onclick=openProject;
+  byId('dismiss').onclick=()=>card.close();
+  card.onclick=e=>{if(e.target===card)card.close()};
+  card.onclose=()=>{switchRecord(selected,false);if(!byId('v-home').hidden)tracks[selected].focus({preventScroll:true})};
+  byId('next-cover').onclick=()=>select(selected+1);
+  byId('back-cover').onclick=()=>select(selected-1);
+  byId('gallery').onkeydown=e=>{
+    if(!['ArrowRight','ArrowLeft','Home','End'].includes(e.key))return;
+    e.preventDefault();
+    select(e.key==='Home'?0:e.key==='End'?count-1:selected+(e.key==='ArrowRight'?1:-1));
+    if(covers.contains(e.target))tracks[selected].focus({preventScroll:true});
+    if(byId('dots').contains(e.target))dots[selected].focus({preventScroll:true});
+  };
+  let startX,swiped=false;
+  covers.onpointerdown=e=>{startX=e.clientX;swiped=false};
+  covers.onpointercancel=()=>{startX=null};
+  covers.onpointerup=e=>{
+    if(startX!=null && Math.abs(e.clientX-startX)>35){
+      swiped=true;select(selected+(startX>e.clientX?1:-1));
+    }
+    startX=null;
+  };
+  covers.addEventListener('click',e=>{if(swiped&&e.detail){e.stopPropagation();swiped=false}},true);
+  window.addEventListener('hashchange',()=>{if(card.open&&!location.hash.startsWith('#/prototype/'))card.close()});
   select(0);
   mountDemo();
   window.addEventListener('hashchange', mountDemo);
