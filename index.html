@@ -518,29 +518,39 @@ header.top nav a{min-height:44px}
 #car{display:block;margin:clamp(20px,4vh,42px) auto 0}
 #car .work-intro{text-align:center;display:block}
 #gallery{margin:clamp(22px,4vh,44px) auto 0;text-align:center}
-#covers{width:min(62%,78vh,710px);aspect-ratio:2;margin:auto;position:relative;touch-action:pan-y pinch-zoom;isolation:isolate}
+#cover-row{position:relative}
+#covers{width:min(67%,86vh,790px,calc(69vw - 90px));aspect-ratio:2;margin:auto;position:relative;touch-action:pan-y pinch-zoom;isolation:isolate}
 #gallery button,#dismiss{background:none;border:0;padding:0;color:#171717;cursor:pointer}
 #covers button{position:absolute;inset:0;width:100%;height:100%;border-radius:clamp(12px,2vw,26px);overflow:hidden;box-shadow:0 4px 20px #23160610;transition:transform .36s ease,opacity .28s,filter .28s;user-select:none}
 #covers img{display:block;width:100%;height:100%;object-fit:cover}
-#covers [data-depth="0"]:after{content:"Open project ↗";position:absolute;bottom:12px;right:12px;background:#fffffff5;padding:8px 12px;border-radius:24px;font:500 13px var(--sans);opacity:0;transition:opacity .18s}
-#covers [data-depth="0"]:is(:hover,:focus-visible):after{opacity:1}
+#covers [data-depth="0"]:after{content:"View project ↗";position:absolute;bottom:12px;right:12px;background:#fffffff5;padding:8px 12px;border-radius:24px;font:500 13px var(--sans);box-shadow:0 1px 5px #0001;transition:background .18s,color .18s}
+#covers [data-depth="0"]:is(:hover,:focus-visible):after{background:#191919;color:white}
 #covers [data-depth="1"]{filter:grayscale(.65) contrast(.76) brightness(1.14)}
 #covers [data-depth="2"]{filter:grayscale(.9) contrast(.42) brightness(1.37)}
 #covers [data-depth="3"]{opacity:0;pointer-events:none;transition:none}
 #covers button:hover:not([data-depth="3"]){opacity:1;filter:none}
 #gallery #caption{display:block;margin:22px auto 0;width:100%}
 #cover-title{display:block;font:600 clamp(23px,2.2vw,30px)/1.25 var(--serif);letter-spacing:-.02em}
-#cover-title:after{content:" ↗";font:16px var(--sans);vertical-align:middle}
+
 #caption:hover #cover-title{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 #cover-summary{display:block;font:400 16px/1.5 var(--sans);color:#454545;margin-top:6px;text-wrap:balance}
 #pager,#dots{display:flex;align-items:center;justify-content:center}
 #pager{margin:12px auto 24px;gap:6px}
-#pager button,#dismiss{width:44px;height:44px;font:22px/1 var(--sans);border-radius:50%}
+#pager button,#cover-row>button,#dismiss{width:44px;height:44px;font:22px/1 var(--sans);border-radius:50%}
 #dots button{width:26px;display:grid;place-items:center}
 #dots button:before{content:"";width:8px;height:8px;border-radius:50%;background:#ccc}
 #dots button:hover:before{background:#777}
 #dots button[aria-current]:before{background:var(--spot);box-shadow:0 0 0 1px #222;transform:scale(1.15)}
-#pager>button:hover,#dismiss:hover{background:#eee}
+#cover-row>button{position:absolute;top:50%;transform:translateY(-50%);z-index:2;font-size:26px}
+#back-cover{left:max(calc(50% - 48vw),-94px)}
+#next-cover{right:max(calc(50% - 48vw),-94px)}
+#cover-row>button:hover,#dismiss:hover{background:#eee}
+@media(max-width:740px){
+ #cover-row>button{background:#fffc;width:40px;height:44px;font-size:21px}
+ #back-cover{left:calc(50% - 48vw)}
+ #next-cover{right:calc(50% - 48vw)}
+ #covers [data-depth="0"]:after{bottom:5px;right:6px;font-size:11px;padding:4px 7px}
+}
 #details-card{margin:auto;width:min(92vw,940px);max-width:none;max-height:92dvh;padding:0;border:none;border-radius:20px;background:white;color:#151515}
 #details-card::backdrop{background:#16151340;backdrop-filter:blur(9px)}
 #dismiss{position:absolute;right:8px;top:6px;z-index:2}
@@ -549,7 +559,7 @@ header.top nav a{min-height:44px}
 #car .detail-layout .work-copy{min-height:390px}
 #details-card .shop:has(#label-play:not([hidden])):after{content:"Click the label to play the video";position:absolute;top:101%;left:0;width:100%;text-align:center;color:#555;font:13px var(--sans);pointer-events:none}
 @media(max-width:740px){
- #covers{width:77%}
+ #covers{width:80%}
  #covers [data-depth="2"]{visibility:hidden}
  #cover-title{font-size:clamp(19px,5.5vw,23px)}
  #cover-summary{min-height:3em;font-size:15px}
@@ -578,9 +588,13 @@ header.top nav a{min-height:44px}
   </div>
 
   <div id="gallery" role="region" aria-label="Projects" aria-roledescription="carousel">
-    <div id="covers"></div>
+    <div id="cover-row">
+      <button id="back-cover" aria-label="Previous project">←</button>
+      <div id="covers"></div>
+      <button id="next-cover" aria-label="Next project">→</button>
+    </div>
     <button id="caption" aria-haspopup="dialog"><span id="cover-title"></span><span id="cover-summary"></span></button>
-    <div id="pager"><button id="back-cover" aria-label="Previous project">←</button><div id="dots"></div><button id="next-cover" aria-label="Next project">→</button></div>
+    <div id="pager"><div id="dots"></div></div>
   </div>
   <script type="application/json" id="records">[{"slug": "switchboard", "color": "#ef633d", "url": "https://switchboard-perscholas.vercel.app/"}, {"slug": "ai-at-work-101", "color": "#66b7b0", "url": "https://ai-at-work-101.vercel.app/"}, {"slug": "focus-group", "color": "#f5bd35", "url": null}, {"slug": "rake", "color": "#8fb68b", "url": null}, {"slug": "pencil-sharpener", "color": "#b397d1", "url": null}, {"slug": "rabbit-hole-hopper", "color": "#e489a0", "url": null}]</script>
 <p class="work-sr" id="work-status" role="status"></p>
@@ -1324,6 +1338,8 @@ header.top nav a{min-height:44px}
       b.style.zIndex=4-depth;
       b.style.transform='translateX('+Math.sign(d)*[0,25,39,0][depth]+'%) scale('+[1,.81,.65,.55][depth]+')';
       b.tabIndex=depth?-1:0;
+      if(depth)b.removeAttribute('aria-haspopup');
+      else b.setAttribute('aria-haspopup','dialog');
       b.setAttribute('aria-label',(depth?'Show ':'Open ')+projects[i].title+'. '+illustrations[i]);
       b.inert=depth===3;
       dots[i].toggleAttribute('aria-current',i===index);
