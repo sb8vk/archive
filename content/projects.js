@@ -31,9 +31,9 @@ window.SB_CONTENT.projects = {
     },
     {
       "area": "projects",
-      "title": "RAKE: Random acts of kindness explorer",
+      "title": "Neighborgood",
       "lab": "Inspiration",
-      "note": "Kindness takes a nudge. RAKE gives you ideas for small acts of joy in your community.",
+      "note": "An easy way to give back in your neighborhood.",
       "tk": 1
     },
     {
