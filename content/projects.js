@@ -42,13 +42,6 @@ window.SB_CONTENT.projects = {
       "lab": "Inspiration",
       "note": "Writing gets better with a daily habit. Pencil Sharpener makes it a game, with encouragement, vocabulary practice, and hints and examples of good work.",
       "tk": 1
-    },
-    {
-      "area": "projects",
-      "title": "Rabbit Hole Hopper",
-      "lab": "Inspiration",
-      "note": "Curiosity fades if you don’t catch it. This parks your random questions and gives each a quick first look, so you know which ones are worth a deep dive.",
-      "tk": 1
     }
   ]
 };

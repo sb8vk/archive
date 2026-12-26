@@ -596,7 +596,7 @@ header.top nav a{min-height:44px}
     <button id="caption" aria-haspopup="dialog"><span id="cover-title"></span><span id="cover-summary"></span></button>
     <div id="pager"><div id="dots"></div></div>
   </div>
-  <script type="application/json" id="records">[{"slug": "switchboard", "color": "#ef633d", "url": "https://switchboard-perscholas.vercel.app/"}, {"slug": "ai-at-work-101", "color": "#66b7b0", "url": "https://ai-at-work-101.vercel.app/"}, {"slug": "focus-group", "color": "#f5bd35", "url": null}, {"slug": "rake", "color": "#8fb68b", "url": null}, {"slug": "pencil-sharpener", "color": "#b397d1", "url": null}, {"slug": "rabbit-hole-hopper", "color": "#e489a0", "url": null}]</script>
+  <script type="application/json" id="records">[{"slug":"switchboard","color":"#ef633d","url":"https://switchboard-perscholas.vercel.app/"},{"slug":"ai-at-work-101","color":"#66b7b0","url":"https://ai-at-work-101.vercel.app/"},{"slug":"focus-group","color":"#f5bd35","url":null},{"slug":"rake","color":"#8fb68b","url":null},{"slug":"pencil-sharpener","color":"#b397d1","url":null}]</script>
 <p class="work-sr" id="work-status" role="status"></p>
 <dialog id="details-card" aria-labelledby="work-title">
 <button id="dismiss" aria-label="Close project" autofocus>×</button>
@@ -790,7 +790,6 @@ header.top nav a{min-height:44px}
     {"area": "projects", "title": "Focus Group Generator", "lab": "Inspiration", "note": "Honest feedback is hard to get. This generates it on demand, with a personal board of directors built around you.", "tk": 1},
     {"area": "projects", "title": "RAKE: Random acts of kindness explorer", "lab": "Inspiration", "note": "Kindness takes a nudge. RAKE gives you ideas for small acts of joy in your community.", "tk": 1},
     {"area": "projects", "title": "Pencil Sharpener", "lab": "Inspiration", "note": "Writing gets better with a daily habit. Pencil Sharpener makes it a game, with encouragement, vocabulary practice, and hints and examples of good work.", "tk": 1},
-    {"area": "projects", "title": "Rabbit Hole Hopper", "lab": "Inspiration", "note": "Curiosity fades if you don\u2019t catch it. This parks your random questions and gives each a quick first look, so you know which ones are worth a deep dive.", "tk": 1},
 
 
 
@@ -1077,18 +1076,6 @@ header.top nav a{min-height:44px}
         {context: 'Example sentence', title: 'A small sound, then a texture', rows: [['Example', 'In the hush between songs, the radiator ticked and the velvet seat scratched my wrist.']]}
       ]
     },
-    {
-      title: 'Rabbit Hole Hopper', category: 'Curiosity concept', type: 'Concept demo',
-      problem: 'Interesting questions often disappear into sticky notes and open tabs before you can decide which ones are worth exploring.',
-      overview: "Turn everyday questions into a reading queue.",
-      summary: "Rabbit Hole Hopper turns everyday questions into a reading queue.",
-      instructions: ["Save a question and where it came from.", "Read the starting point and follow-up question.", "Queue the topic for a deeper dive."],
-      steps: [
-        {context: 'Question inbox', title: 'Why do pigeons bob their heads?', rows: [['Source', 'A question from a walk'], ['Topic', 'How birds see']], action: 'Save and take a first look'},
-        {context: 'First look', title: 'Head movement and vision', rows: [['Starting point', 'Look up the hold-and-thrust pattern in walking pigeons.'], ['Follow-up', 'What changes when the bird walks on a treadmill?']], action: 'Queue for a deeper dive'},
-        {context: 'Reading queue', title: 'Question queued', rows: [['Topic', 'How birds see'], ['Next session', 'Compare walking on the ground and on a treadmill.']]}
-      ]
-    }
   ];
   let selected = -1;
   let step = 0;
@@ -1310,7 +1297,6 @@ header.top nav a{min-height:44px}
     'Polite guests applaud a collapsing cake.',
     'A man offers a pigeon its own tiny umbrella.',
     'A writer has a mountain of pencil shavings and a blank page.',
-    'A woman with a newspaper full of sticky notes meets a pigeon reading its own paper.'
   ];
   const dots=projects.map((p,i)=>{
     const dot=document.createElement('button');
@@ -1333,7 +1319,7 @@ header.top nav a{min-height:44px}
   });
   function showCover(index){
     tracks.forEach((b,i)=>{
-      const d=(i-index+count+3)%count-3,depth=Math.abs(d);
+      const half=Math.floor(count/2),d=(i-index+count+half)%count-half,depth=Math.abs(d);
       b.dataset.depth=depth;
       b.style.zIndex=4-depth;
       b.style.transform='translateX('+Math.sign(d)*[0,25,39,0][depth]+'%) scale('+[1,.81,.65,.55][depth]+')';
