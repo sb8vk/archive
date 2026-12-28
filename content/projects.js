@@ -24,13 +24,6 @@ window.SB_CONTENT.projects = {
     },
     {
       "area": "projects",
-      "title": "Focus Group Generator",
-      "lab": "Inspiration",
-      "note": "Honest feedback is hard to get. This generates it on demand, with a personal board of directors built around you.",
-      "tk": 1
-    },
-    {
-      "area": "projects",
       "title": "Neighborgood",
       "lab": "Inspiration",
       "note": "An easy way to give back in your neighborhood.",
